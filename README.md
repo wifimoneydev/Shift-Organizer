@@ -11,8 +11,6 @@ T2C Shift Organizer is a web app with two portals:
 
 The long-term goal is to let the system auto-generate fair, compliant, and cost-effective shift plans based on constraints such as staff availability, leave, skills/roles, required headcount, rest windows, and business rules.
 
-⸻
-
 2) Full-strength vision (practical, real-world)
 
 When fully built, the system should:
@@ -32,9 +30,7 @@ When fully built, the system should:
 	•	Multi-location: Manage multiple sites/outlets with separate coverage rules.
 	•	Mobile-friendly: Staff can manage availability and see shifts from their phones.
 
-⸻
-
-3) MVP scope (what we built now)
+3) MVP scope (what I have built now)
 
 The current MVP focuses on core scaffolding so you can click around end-to-end:
 	•	Backend (Flask + SQLAlchemy + SQLite):
@@ -55,9 +51,7 @@ The current MVP focuses on core scaffolding so you can click around end-to-end:
 
 The MVP intentionally uses a fake login token to let you validate UX fast. Swapping to real, secure auth is on the roadmap below.
 
-⸻
-
-4) Why we picked these tools
+4) Why I picked these tools
 	•	Flask: Fast to stand up REST APIs, tiny footprint, easy for MVP.
 	•	SQLAlchemy + SQLite: Clean ORM with a zero-config DB for local dev; upgrade path to Postgres/MySQL later.
 	•	Flask-CORS: Enables secure cross-origin calls from the Next.js dev server.
@@ -65,7 +59,6 @@ The MVP intentionally uses a fake login token to let you validate UX fast. Swapp
 	•	Tailwind CSS: Rapid, consistent styling with a simple green/white theme.
 	•	LocalStorage (MVP): Dead simple client-side session placeholder. Will move to HttpOnly cookies/JWT later.
 
-⸻
 
 5) Project structure
 
@@ -93,7 +86,6 @@ shift-organizer/
    └─ tailwind / global.css  # Tailwind setup + theme
 
 
-⸻
 
 6) Data model (current)
 
@@ -114,7 +106,6 @@ shift_type	string	"morning" | "evening" | "night"
 
 For full auth later, add email and password_hash to User.
 
-⸻
 
 7) API (current MVP)
 
@@ -132,7 +123,7 @@ Response (MVP):
 
 { "message": "Login successful", "token": "fake-token-admin-admin@example.com", "role": "admin" }
 
-In MVP we use an in-memory users dict in app.py for quick testing. We’ll later replace with DB users + hashed passwords + HttpOnly cookies.
+In MVP I used an in-memory users dict in app.py for quick testing. I’ll later replace with DB users + hashed passwords + HttpOnly cookies.
 
 (Seed CRUD – optional/dev)
 	•	GET /users — list users
@@ -140,7 +131,6 @@ In MVP we use an in-memory users dict in app.py for quick testing. We’ll later
 	•	GET /shifts — list shifts
 	•	POST /shifts — create shift { "user_id": 1, "date": "...", "shift_type": "morning" }
 
-⸻
 
 8) Frontend pages (current)
 	•	/ — Landing page (clear “T2C Shift Organizer”, single Login entry).
@@ -156,7 +146,6 @@ Protection (MVP):
 
 This is intentionally simple to speed iteration. Proper auth will move to secure cookies.
 
-⸻
 
 9) How to run locally
 
@@ -198,9 +187,8 @@ Test flow
 	•	Email: staff@example.com / Password: staffpass
 	3.	On success you’re redirected to /admin or /staff.
 
-⸻
 
-10) Build history (what we did step-by-step)
+10) Build history (what I did step-by-step)
 	1.	Workspace setup & VS Code CLI fix
 	•	Encountered EACCES: permission denied, unlink '/usr/local/bin/code'.
 	•	Fixed by installing VS Code via Homebrew (brew install --cask visual-studio-code) and ensuring /usr/local/bin/code symlink points to the app binary. (Avoids macOS App Translocation issues.)
@@ -266,7 +254,6 @@ E) Ops & DevEx
 	•	Dockerize backend & frontend; production deploy (Render/Fly.io/Vercel).
 	•	Basic tests (pytest for backend, Playwright/RTL for frontend).
 
-⸻
 
 12) Known limitations (MVP reality)
 	•	Tokens stored in localStorage (not secure; use only for local dev).
@@ -275,7 +262,6 @@ E) Ops & DevEx
 	•	No role-based authorization enforced at the API layer yet.
 	•	No scheduler/optimizer yet (admin assigns manually for now).
 
-⸻
 
 13) Troubleshooting notes (from this build)
 	•	code command not found / EACCES in /usr/local/bin/code:
@@ -289,7 +275,6 @@ E) Ops & DevEx
 	•	jsonify not defined:
 	•	Import with from flask import jsonify.
 
-⸻
 
 14) Example snippets (current state)
 
@@ -362,7 +347,7 @@ Logout (client):
 
 ⸻
 
-15) Where we are now & what’s next
+15) Where I am now & what’s next
 
 You now have:
 	•	A working landing page that clearly brands this as T2C Shift Organizer.
@@ -380,9 +365,9 @@ Immediate next steps I recommend:
 
                                                         
                                                         
-                                                        PSA 
+                                                                             PSA 
 
-Although this MVP is branded as T2C Shift Organizer (because T2C is my company and I used it as the working example), the system is fully adaptable.
+Although this MVP is branded as T2C Shift Organizer (because T2C is my company, and I used it as the working example), the system is fully adaptable.
 
 I can build and tailor this shift management platform for any company, team, or organization that needs:
 	•	Automated scheduling
